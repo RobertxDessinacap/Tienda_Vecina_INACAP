@@ -1,0 +1,78 @@
+@startuml casos_de_uso_vendedor
+' ==============================================================================
+' DIAGRAMA DE CASOS DE USO: SUBSISTEMA DE VENTAS Y PUBLICACIONES
+' Proyecto: Tienda Vecina (CI3V64)
+' ==============================================================================
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+
+skinparam usecase {
+    BackgroundColor #F8FAFC
+    BorderColor #0284C7
+    ArrowColor #0F172A
+}
+skinparam actor {
+    BackgroundColor #E0F2FE
+    BorderColor #0369A1
+}
+
+left to right direction
+
+actor "Vendedor Autorizado\n(Role: SELLER)" as Seller
+actor "Administrador\n(Role: ADMIN)" as Admin
+
+rectangle "Subsistema de Gestión de Publicaciones (Tienda Vecina)" {
+
+    usecase "CU_V01: Publicar Producto Nuevo" as V01
+    usecase "CU_V02: Validar Longitud ADS\n(Min. 250 Caracteres)" as V02
+    usecase "CU_V03: Normalizar Imagen\n(Pillow 900x600 y <= 1 MB)" as V03
+    usecase "CU_V04: Gestionar Galería\n(Hasta 5 Fotos)" as V04
+    
+    usecase "CU_V05: Consultar Panel\n'Mis Publicaciones'" as V05
+    usecase "CU_V06: Editar Publicación Propia" as V06
+    usecase "CU_V07: Guardar y Ver Página de Venta" as V07
+    usecase "CU_V08: Dar de Baja Publicación\n(Eliminación Segura)" as V08
+    
+    usecase "CU_V09: Registrar Tienda Oficial\n(Nombre y URL Externa)" as V09
+    usecase "CU_V10: Auditar Propiedad de Producto\n(Anti-IDOR / Ownership Check)" as V10
+}
+
+' Relaciones del Vendedor
+Seller --> V01
+Seller --> V05
+Seller --> V06
+Seller --> V08
+Seller --> V09
+
+' Inclusiones obligatorias para la publicación
+V01 ..> V02 : <<include>>
+V01 ..> V03 : <<include>>
+V01 ..> V04 : <<include>>
+
+' Inclusiones de edición y control
+V06 ..> V10 : <<include>>
+V08 ..> V10 : <<include>>
+V06 <.. V07 : <<extend>>
+V05 <.. V06 : <<extend>>
+V05 <.. V08 : <<extend>>
+
+Admin --> V10 : <<supervisa permisos>>
+
+note bottom of V07
+  El vendedor puede optar por:
+  1) Solo guardar cambios en el inventario.
+  2) Guardar y navegar inmediatamente a la
+     Clean URL pública del producto (/p/:slug).
+end note
+
+note bottom of V09
+  Si la tienda oficial tiene URL asignada,
+  el sello "Tienda oficial: [Nombre]" se renderiza
+  como enlace externo clickeable hacia su web.
+end note
+
+@enduml

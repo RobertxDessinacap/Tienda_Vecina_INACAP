@@ -1,0 +1,6 @@
+Contact: https://github.com/RobertxDessinacap/Tienda_Vecina_INACAP/security/advisories/new
+Contact: mailto:robertoysan116@gmail.com
+Expires: 2027-06-30T23:59:59.000Z
+Policy: https://github.com/RobertxDessinacap/Tienda_Vecina_INACAP/blob/develop/SECURITY.md
+Preferred-Languages: es, en
+Canonical: https://github.com/RobertxDessinacap/Tienda_Vecina_INACAP/blob/develop/.well-known/security.txt

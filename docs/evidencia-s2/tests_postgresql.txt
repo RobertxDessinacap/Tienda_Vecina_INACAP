@@ -1,0 +1,167 @@
+﻿python.exe : Creating test database for alias 'default' ('test_inacap_ecommerce')...
+En línea: 1 Carácter: 122
++ ... } catch {}; & "C:\Users\Rober\inacap e-commerce\backend\.venv\Scripts ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Creating test d..._ecommerce')...:String) [], RemoteExc 
+   eption
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Found 37 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: corsheaders, messages, rest_framework, security, staticfiles
+  Apply all migrations: accounts, admin, auth, contenttypes, payments, products, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying accounts.0002_userprofile_is_official_store_and_more... OK
+  Applying accounts.0003_userprofile_official_store_status_revokedtoken... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying products.0001_initial... OK
+  Applying payments.0001_initial... OK
+  Applying products.0002_alter_product_rating_alter_product_reviews_count_and_more... OK
+  Applying products.0003_product_images... OK
+  Applying products.0004_alter_productreview_unique_together... OK
+test_admin_privilege_preserved_on_upgrade_seller 
+(apps.accounts.tests.AccountArchitectureTests.test_admin_privilege_preserved_on_upgrade_seller) ... 
+ok
+test_duplicate_rut_returns_400_with_no_orphan_user 
+(apps.accounts.tests.AccountArchitectureTests.test_duplicate_rut_returns_400_with_no_orphan_user) 
+... ok
+test_jwt_logout_revocation (apps.accounts.tests.AccountArchitectureTests.test_jwt_logout_revocation) 
+... ok
+test_locked_user_jwt_rejected 
+(apps.accounts.tests.AccountArchitectureTests.test_locked_user_jwt_rejected) ... ok
+test_login_and_register_rate_limiting 
+(apps.accounts.tests.AccountArchitectureTests.test_login_and_register_rate_limiting) ... ok
+test_official_store_moderation_and_https_validation 
+(apps.accounts.tests.AccountArchitectureTests.test_official_store_moderation_and_https_validation) 
+... ok
+test_public_vs_private_profile_serializer_fields 
+(apps.accounts.tests.AccountArchitectureTests.test_public_vs_private_profile_serializer_fields) ... 
+ok
+test_registration_text_validation_allows_punctuation_and_blocks_scripts (apps.accounts.tests.AccountA
+rchitectureTests.test_registration_text_validation_allows_punctuation_and_blocks_scripts) ... ok
+test_security_headers_and_crlf_log_sanitization 
+(apps.accounts.tests.AccountArchitectureTests.test_security_headers_and_crlf_log_sanitization) ... ok
+test_seller_role_assignment 
+(apps.accounts.tests.AccountArchitectureTests.test_seller_role_assignment) ... ok
+test_upgrade_buyer_to_seller 
+(apps.accounts.tests.AccountArchitectureTests.test_upgrade_buyer_to_seller) ... ok
+test_user_profile_between_user_and_persona 
+(apps.accounts.tests.AccountArchitectureTests.test_user_profile_between_user_and_persona) ... ok
+test_user_rol_sync_and_is_seller_or_admin_denial_on_demotion (apps.accounts.tests.AccountArchitecture
+Tests.test_user_rol_sync_and_is_seller_or_admin_denial_on_demotion) ... ok
+test_caracteristicas_ads_min_length_validation 
+(apps.products.tests.ProductProfRequirementsTests.test_caracteristicas_ads_min_length_validation)
+Requisito: características estas subidas en ADS + de 250 caracteres. ... ok
+test_catalog_pagination_max_12_items_per_page 
+(apps.products.tests.ProductProfRequirementsTests.test_catalog_pagination_max_12_items_per_page)
+FINDING-06: Paginación del catálogo público con máximo 12 ítems por página y metadatos completos. 
+... ok
+test_commercial_punctuation_accepted_in_product_creation (apps.products.tests.ProductProfRequirements
+Tests.test_commercial_punctuation_accepted_in_product_creation)
+Usabilidad: Puntuación comercial ($ * [ ] ; ( ) % + - / : , .) debe aceptarse sin falsos positivos. 
+... ok
+test_existing_images_validation_rejects_malicious_schemes (apps.products.tests.ProductProfRequirement
+sTests.test_existing_images_validation_rejects_malicious_schemes)
+FINDING-14: Rechazar javascript:, data: y path traversal en existing_images; permitir /media/ y 
+http/https. ... ok
+test_image_utils_guards_and_normalization 
+(apps.products.tests.ProductProfRequirementsTests.test_image_utils_guards_and_normalization)
+Verifica guarda de tamaño bruto (<=10MB), magic bytes y normalización 900x600 <= 1MB. ... ok
+test_new_product_has_no_default_rating_and_can_be_reviewed (apps.products.tests.ProductProfRequiremen
+tsTests.test_new_product_has_no_default_rating_and_can_be_reviewed)
+Verifica rating nulo inicial, compra verificada obligatoria, bloqueo de auto-reseña y unicidad. ... 
+ok
+test_non_official_seller_does_not_expose_persona_nombre_completo (apps.products.tests.ProductProfRequ
+irementsTests.test_non_official_seller_does_not_expose_persona_nombre_completo)
+Privacidad PII (Gate 6): Producto de vendedor C2C no oficial expone public_alias y nunca 
+Persona.nombre_completo. ... ok
+test_register_official_store_and_exposure_in_product (apps.products.tests.ProductProfRequirementsTest
+s.test_register_official_store_and_exposure_in_product)
+Verifica moderación de Tienda Oficial: ... ok
+test_search_endpoint_sanitizes_xss_and_brackets 
+(apps.products.tests.ProductProfRequirementsTests.test_search_endpoint_sanitizes_xss_and_brackets)
+Seguridad: El parámetro de búsqueda q purga etiquetas/scripts sin generar error y soporta texto 
+comercial. ... ok
+test_seed_ecommerce_refuses_without_env_passwords_in_production (apps.products.tests.ProductProfRequi
+rementsTests.test_seed_ecommerce_refuses_without_env_passwords_in_production)
+SEC-FE-02 / Gate 2: seed_ecommerce falla cerrado si DEBUG=False sin variables SEED_*_PASSWORD. ... ok
+test_seller_creates_product_with_valid_ads_and_clean_url (apps.products.tests.ProductProfRequirements
+Tests.test_seller_creates_product_with_valid_ads_and_clean_url)
+Requisito: Vendedor publica con ADS > 250 chars y genera URL limpia. ... ok
+test_seller_my_products_and_edit_delete_flow 
+(apps.products.tests.ProductProfRequirementsTests.test_seller_my_products_and_edit_delete_flow)
+Verifica que el vendedor puede listar sus productos, editarlos y darlos de baja. ... ok
+test_xss_payload_rejected_in_product_creation 
+(apps.products.tests.ProductProfRequirementsTests.test_xss_payload_rejected_in_product_creation)
+Seguridad OWASP Anti-XSS: Rechazar etiquetas HTML, scripts anidados y URIs peligrosas. ... ok
+test_malformed_cart_quantities_and_duplicate_stock_return_400 (apps.payments.tests.PaymentAndCartTest
+s.test_malformed_cart_quantities_and_duplicate_stock_return_400)
+FINDING-13: Entradas inválidas en carrito retornan HTTP 400 fail (nunca 500) y agregan cantidades 
+duplicadas. ... ok
+test_safe_cart_calculation_anti_tampering 
+(apps.payments.tests.PaymentAndCartTests.test_safe_cart_calculation_anti_tampering)
+Requisito: Los procesos donde tenga información delicada no deben estar generadas, ... ok
+test_transbank_browser_get_redirect_and_aborted_flow 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_browser_get_redirect_and_aborted_flow)
+Verifica retorno GET de Transbank (aprobado -> 302 AUTHORIZED y TBK_TOKEN abortado -> 302 
+CANCELLED). ... ok
+test_transbank_commit_fail_closed_on_exception 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_commit_fail_closed_on_exception)
+FINDING-01: Excepción en tx.commit debe marcar FAILED, retornar 400 y no descontar stock. ... 
+Transbank commit_transaction falló: Exception
+ok
+test_transbank_commit_fail_closed_on_non_zero_response_code 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_commit_fail_closed_on_non_zero_response_code)
+FINDING-01: response_code != 0 debe marcar FAILED, retornar 400 y no descontar stock. ... ok
+test_transbank_commit_insufficient_stock_refunds_and_returns_409 (apps.payments.tests.PaymentAndCartT
+ests.test_transbank_commit_insufficient_stock_refunds_and_returns_409)
+FINDING-03: Si el stock se agotó al momento de confirmar, ejecuta refund, marca REVERSED y retorna 
+409. ... ok
+test_transbank_commit_rejects_simulated_tbk_token 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_commit_rejects_simulated_tbk_token)
+FINDING-01: Tokens falsos con prefijo tbk_token_* son rechazados fail-closed. ... ok
+test_transbank_commit_replay_attack_blocked 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_commit_replay_attack_blocked)
+FINDING-02: Segundo commit con el mismo token retorna 400 y NO vuelve a descontar stock ni llamar a 
+Transbank. ... ok
+test_transbank_init_and_commit_flow 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_init_and_commit_flow)
+Prueba de integración de flujo de pago Transbank Webpay Plus con SDK mockeado. ... ok
+test_transbank_init_fail_closed_on_sdk_error 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_init_fail_closed_on_sdk_error)
+Fail-closed: Si Transbank create falla, init retorna 502 y no genera token simulado ni orden. ... 
+Transbank init_transaction falló para orden OC-EB3CEB27: Exception
+ok
+test_transbank_service_supports_live_environment 
+(apps.payments.tests.PaymentAndCartTests.test_transbank_service_supports_live_environment)
+Verifica que get_tx() selecciona IntegrationType.LIVE cuando TRANSBANK_ENVIRONMENT='LIVE'. ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 39.683s
+
+OK
+Destroying test database for alias 'default' ('test_inacap_ecommerce')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
