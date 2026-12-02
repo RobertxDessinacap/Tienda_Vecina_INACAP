@@ -73,7 +73,7 @@ def commit_transaction(self, token: str):
 ### Credenciales administrativas y de prueba hardcodeadas en interfaz de usuario y bundle de produccion
 
 **Descripción del Problema:**  
-En el componente modal de autenticacion 'frontend/src/components/AuthModal.vue', se incluyen botones de acceso rapido para pruebas que contienen contrasenas y correos electronicos en texto plano: 'admin@inacap.cl' / 'Admin1234!', 'seller@inacap.cl' / 'Seller1234!' y 'buyer@inacap.cl' / 'Buyer1234!'. Estas credenciales coinciden exactamente con las sembradas en la base de datos por el script 'seed_ecommerce.py'. Al compilar el frontend con Vite para produccion ('npm run build'), las credenciales quedan incrustadas de forma indeleble en los archivos estaticos Javascript servidos publicamente, otorgando control total a cualquier usuario.
+En el componente modal de autenticacion 'frontend/src/components/AuthModal.vue', se incluyen botones de acceso rapido para pruebas que contienen contrasenas y correos electronicos en texto plano: 'admin@inacap.cl' / '<redactado: ver gestor de secretos>', 'seller@inacap.cl' / 'Seller1234!' y 'buyer@inacap.cl' / 'Buyer1234!'. Estas credenciales coinciden exactamente con las sembradas en la base de datos por el script 'seed_ecommerce.py'. Al compilar el frontend con Vite para produccion ('npm run build'), las credenciales quedan incrustadas de forma indeleble en los archivos estaticos Javascript servidos publicamente, otorgando control total a cualquier usuario.
 
 **Causa Raíz en Código:**  
 Hardcoding de credenciales demo en plantilla y logica de componente Vue (frontend/src/components/AuthModal.vue:251-278).
@@ -86,7 +86,7 @@ Ninguna credencial de acceso debe incluirse en el codigo fuente de interfaz ni e
 - `[SINK]` **`frontend/src/components/AuthModal.vue:270`** (`template`): Se renderizan botones en el modal que auto-rellenan y exponen las credenciales al usuario visitante.
 
 #### Evidencia Directa:
-- **`frontend/src/components/AuthModal.vue:254`**: admin: { email: 'admin@inacap.cl', password: 'Admin1234!' } hardcodeado en el script del componente.
+- **`frontend/src/components/AuthModal.vue:254`**: admin: { email: 'admin@inacap.cl', password: '<redactado: ver gestor de secretos>' } hardcodeado en el script del componente.
 
 #### Evaluación de Riesgo y Severidad:
 - **Probabilidad:** HIGH — Las credenciales son visibles a simple vista en el modal de login de la aplicacion.
@@ -95,12 +95,12 @@ Ninguna credencial de acceso debe incluirse en el codigo fuente de interfaz ni e
 
 #### Reproducción Delimitada y Segura:
 - **Perspectiva del Actor:** Cualquier usuario anonimo que visita el sitio web o inspecciona los archivos JavaScript empaquetados.
-- **Cargas / Payloads:** `Inspeccion del DOM o busqueda de 'Admin1234!' en el codigo fuente.`
+- **Cargas / Payloads:** `Inspeccion del DOM o busqueda de '<redactado: ver gestor de secretos>' en el codigo fuente.`
 - **Instrucciones:**
   1. Abrir la aplicacion en el navegador.
   2. Abrir el modal de inicio de sesion (AuthModal).
   3. Hacer clic en el boton 'Admin (Demo)' o inspeccionar las funciones del componente.
-- **Resultado Observado:** El formulario se autocompleta con 'admin@inacap.cl' y 'Admin1234!', permitiendo iniciar sesion como administrador.
+- **Resultado Observado:** El formulario se autocompleta con 'admin@inacap.cl' y '<redactado: ver gestor de secretos>', permitiendo iniciar sesion como administrador.
 
 #### Remediación y Parche Sugerido:
 **Estrategia:** Eliminar la seccion de credenciales demo del componente o encapsularla condicionalmente solo para desarrollo local mediante 'import.meta.env.DEV'.

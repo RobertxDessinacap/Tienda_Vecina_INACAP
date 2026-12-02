@@ -812,7 +812,7 @@
     "verdict": "confirmed",
     "fingerprint": "frontend.auth.hardcoded-admin-credentials-modal",
     "title": "Credenciales administrativas y de prueba hardcodeadas en interfaz de usuario y bundle de produccion",
-    "description": "En el componente modal de autenticacion 'frontend/src/components/AuthModal.vue', se incluyen botones de acceso rapido para pruebas que contienen contrasenas y correos electronicos en texto plano: 'admin@inacap.cl' / 'Admin1234!', 'seller@inacap.cl' / 'Seller1234!' y 'buyer@inacap.cl' / 'Buyer1234!'. Estas credenciales coinciden exactamente con las sembradas en la base de datos por el script 'seed_ecommerce.py'. Al compilar el frontend con Vite para produccion ('npm run build'), las credenciales quedan incrustadas de forma indeleble en los archivos estaticos Javascript servidos publicamente, otorgando control total a cualquier usuario.",
+    "description": "En el componente modal de autenticacion 'frontend/src/components/AuthModal.vue', se incluyen botones de acceso rapido para pruebas que contienen contrasenas y correos electronicos en texto plano: 'admin@inacap.cl' / '<redactado: ver gestor de secretos>', 'seller@inacap.cl' / 'Seller1234!' y 'buyer@inacap.cl' / 'Buyer1234!'. Estas credenciales coinciden exactamente con las sembradas en la base de datos por el script 'seed_ecommerce.py'. Al compilar el frontend con Vite para produccion ('npm run build'), las credenciales quedan incrustadas de forma indeleble en los archivos estaticos Javascript servidos publicamente, otorgando control total a cualquier usuario.",
     "root_cause": "Hardcoding de credenciales demo en plantilla y logica de componente Vue (frontend/src/components/AuthModal.vue:251-278).",
     "intended_behavior": "Ninguna credencial de acceso debe incluirse en el codigo fuente de interfaz ni en el bundle compilado de produccion.",
     "trace": [
@@ -835,7 +835,7 @@
       {
         "file": "frontend/src/components/AuthModal.vue",
         "line": 254,
-        "description": "admin: { email: 'admin@inacap.cl', password: 'Admin1234!' } hardcodeado en el script del componente."
+        "description": "admin: { email: 'admin@inacap.cl', password: '<redactado: ver gestor de secretos>' } hardcodeado en el script del componente."
       }
     ],
     "conditions": [
@@ -847,14 +847,14 @@
     "execution": {
       "attacker_perspective": "Cualquier usuario anonimo que visita el sitio web o inspecciona los archivos JavaScript empaquetados.",
       "payloads": [
-        "Inspeccion del DOM o busqueda de 'Admin1234!' en el codigo fuente."
+        "Inspeccion del DOM o busqueda de '<redactado: ver gestor de secretos>' en el codigo fuente."
       ],
       "instructions": [
         "1. Abrir la aplicacion en el navegador.",
         "2. Abrir el modal de inicio de sesion (AuthModal).",
         "3. Hacer clic en el boton 'Admin (Demo)' o inspeccionar las funciones del componente."
       ],
-      "observed_result": "El formulario se autocompleta con 'admin@inacap.cl' y 'Admin1234!', permitiendo iniciar sesion como administrador."
+      "observed_result": "El formulario se autocompleta con 'admin@inacap.cl' y '<redactado: ver gestor de secretos>', permitiendo iniciar sesion como administrador."
     },
     "severity": {
       "likelihood": {
