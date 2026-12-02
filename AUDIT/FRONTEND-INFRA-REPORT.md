@@ -92,9 +92,9 @@ Se realizó un escrutinio exhaustivo e implacable del código cliente (Vue 3, Pi
   ```vue
   <button @click="fillDemo('vendedor@inacap.cl', 'Vendedor1234!', 'SELLER')">Vendedor</button>
   <button @click="fillDemo('comprador@inacap.cl', 'Comprador1234!', 'BUYER')">Comprador</button>
-  <button @click="fillDemo('admin@inacap.cl', 'Admin1234!', 'ADMIN')">Admin</button>
+  <button @click="fillDemo('admin@inacap.cl', '<redactado: ver gestor de secretos>', 'ADMIN')">Admin</button>
   ```
-  Estas credenciales coinciden exactamente con las creadas por `seed_ecommerce.py` (`admin_user.set_password('Admin1234!')`). Al compilarse para producción con `vite build`, las credenciales quedan incrustadas en el archivo JavaScript público (`dist/assets/index-*.js`) y son visibles para cualquier usuario que abra la interfaz de inicio de sesión.
+  Estas credenciales coinciden exactamente con las creadas por `seed_ecommerce.py` (`admin_user.set_password('<redactado: ver gestor de secretos>')`). Al compilarse para producción con `vite build`, las credenciales quedan incrustadas en el archivo JavaScript público (`dist/assets/index-*.js`) y son visibles para cualquier usuario que abra la interfaz de inicio de sesión.
 - **Impacto:** Acceso no autorizado total con privilegios de Administrador (`admin@inacap.cl`), permitiendo manipular productos, precios, usuarios y configuraciones de la plataforma.
 - **Remediación:**
   1. Eliminar completamente el bloque de botones demo de `AuthModal.vue` o condicionarlo estrictamente a una variable de entorno de desarrollo:

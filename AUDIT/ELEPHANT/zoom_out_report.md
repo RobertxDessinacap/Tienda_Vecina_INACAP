@@ -45,7 +45,7 @@ El documento técnico presenta una contradicción marcada entre las declaracione
 
 ### 🔴 Blocker 4: Cuentas Demo Hardcodeadas y Resiembra Automática en Docker
 - **Ámbito Afectado**: [`frontend/src/components/AuthModal.vue`](file:///home/misnull/Proyectos/inacap-ecommerce/frontend/src/components/AuthModal.vue#L251-L279), [`backend/apps/products/management/commands/seed_ecommerce.py`](file:///home/misnull/Proyectos/inacap-ecommerce/backend/apps/products/management/commands/seed_ecommerce.py#L25-L86), [`docker-compose.yml`](file:///home/misnull/Proyectos/inacap-ecommerce/docker-compose.yml#L24-L27).
-- **Problema**: `AuthModal.vue` renderiza botones directos para autocompletar credenciales conocidas (`Admin1234!`, `Vendedor1234!`, `Comprador1234!`). A su vez, `docker-compose.yml` corre `seed_ecommerce` en cada inicio del contenedor, sobreescribiendo datos de producción con catálogos y reseñas ficticias.
+- **Problema**: `AuthModal.vue` renderiza botones directos para autocompletar credenciales conocidas (`<redactado: ver gestor de secretos>`, `Vendedor1234!`, `Comprador1234!`). A su vez, `docker-compose.yml` corre `seed_ecommerce` en cada inicio del contenedor, sobreescribiendo datos de producción con catálogos y reseñas ficticias.
 - **Acción Obligatoria**:
   - Eliminar los botones de autocompletado demo en `AuthModal.vue` y los métodos `fillDemo`.
   - Retirar `seed_ecommerce` del comando por defecto en `docker-compose.yml`.

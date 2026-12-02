@@ -42,7 +42,7 @@ Aunque [`DOCUMENTACION_SISTEMA.md`](file:///home/misnull/Proyectos/inacap-ecomme
 ## 3. Inventario de Código Mockup / Demo Detectado
 
 1. **Botones de "Cuentas Rápidas" en UI**:
-   - `frontend/src/components/AuthModal.vue` (Líneas 61–71, 251–279): métodos `fillDemo` que autocompletan credenciales (`vendedor@inacap.cl` / `Vendedor1234!`, `comprador@inacap.cl` / `Comprador1234!`, `admin@inacap.cl` / `Admin1234!`).
+   - `frontend/src/components/AuthModal.vue` (Líneas 61–71, 251–279): métodos `fillDemo` que autocompletan credenciales (`vendedor@inacap.cl` / `Vendedor1234!`, `comprador@inacap.cl` / `Comprador1234!`, `admin@inacap.cl` / `<redactado: ver gestor de secretos>`).
 2. **Resiembra Automática en Docker**:
    - `docker-compose.yml` (Línea 26): `python manage.py seed_ecommerce` se corre en cada inicio, sobreescribiendo datos reales con fixtures académicas.
 3. **Simulador Falso de Webpay Plus**:

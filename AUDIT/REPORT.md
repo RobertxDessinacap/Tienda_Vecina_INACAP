@@ -36,7 +36,7 @@ Sin embargo, se identificaron **28 vulnerabilidades confirmadas**, incluyendo **
 | Severidad | Fingerprint | Límite Afectado | Resultado Observado |
 |:---:|---|---|---|
 | **CRITICAL** | `transbank.commit.unconditional-authorization-bypass` | `TransbankCommitAPIView.post` | El endpoint retorna HTTP 200 con mensaje "Pago aprobado exitosamente mediante Transbank Webpay Pl... |
-| **HIGH** | `frontend.auth.hardcoded-admin-credentials-modal` | `template` | El formulario se autocompleta con 'admin@inacap.cl' y 'Admin1234!', permitiendo iniciar sesion co... |
+| **HIGH** | `frontend.auth.hardcoded-admin-credentials-modal` | `template` | El formulario se autocompleta con 'admin@inacap.cl' y '<redactado: ver gestor de secretos>', permitiendo iniciar sesion co... |
 | **HIGH** | `frontend.cart.negative-quantity-logic-flaw` | `cartStore.cartTotal` | La cantidad del producto pasa de 1 a 0 y luego a -1, deduciendo el valor del total del carrito. |
 | **HIGH** | `frontend.security.regex-stateful-lastindex-bypass` | `isSafeInput` | La segunda invocacion devuelve true (aprobado), permitiendo el envio del payload malicioso al byp... |
 | **HIGH** | `infra.docker.postgres-exposed-public-port` | `services.db.ports` | Conexion exitosa con privilegios de superusuario a la base de datos relacional de la aplicacion. |
