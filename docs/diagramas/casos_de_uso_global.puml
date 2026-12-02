@@ -1,0 +1,157 @@
+@startuml casos_de_uso_global
+' ==============================================================================
+' DIAGRAMA DE CASOS DE USO GENERAL - PLATAFORMA TIENDA VECINA
+' Asignatura: Desarrollo Seguro (CI3V64) - DevSecOps
+' ==============================================================================
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 12
+
+' Paleta de colores acorde a la arquitectura Tienda Vecina
+skinparam usecase {
+    BackgroundColor #F8FAFC
+    BorderColor #0284C7
+    BorderThickness 1.5
+    ArrowColor #0F172A
+    FontColor #0F172A
+}
+
+skinparam actor {
+    BackgroundColor #E0F2FE
+    BorderColor #0369A1
+    FontColor #0F172A
+}
+
+left to right direction
+
+' ------------------------------------------------------------------------------
+' ACTORES DEL SISTEMA
+' ------------------------------------------------------------------------------
+actor "Visitante\n(Anónimo)" as Guest
+actor "Comprador" as Buyer
+actor "Vendedor" as Seller
+actor "Administrador" as Admin
+actor "Transbank Webpay" as Transbank <<Sistema Externo>>
+
+' Jerarquía de Actores (Generalización)
+Guest <|-- Buyer : <<hereda>>
+Buyer <|-- Seller : <<hereda>>
+
+' ------------------------------------------------------------------------------
+' LÍMITES DEL SISTEMA TIENDA VECINA
+' ------------------------------------------------------------------------------
+rectangle "Plataforma Tienda Vecina (E-Commerce DevSecOps)" {
+
+    ' --- Módulo 1: Autenticación e Identidad ---
+    package "1. Identidad y Control de Acceso" {
+        usecase "CU01: Registrar Cuenta\nde Comprador" as CU01
+        usecase "CU02: Iniciar Sesión Segura\n(JWT + Throttling)" as CU02
+        usecase "CU03: Cerrar Sesión\n(Revocación de Token)" as CU03
+        usecase "CU04: Solicitar Activación\nde Perfil Vendedor" as CU04
+    }
+
+    ' --- Módulo 2: Catálogo y Búsqueda ---
+    package "2. Catálogo y Navegación" {
+        usecase "CU05: Explorar Catálogo\ny Categorías" as CU05
+        usecase "CU06: Filtrar Productos\n(Dual Slider Precio)" as CU06
+        usecase "CU07: Buscar Productos con\nFiltro Anti-XSS" as CU07
+        usecase "CU08: Ver Detalle y Galería\nde Producto (Clean URL)" as CU08
+    }
+
+    ' --- Módulo 3: Carrito y Checkout ---
+    package "3. Carrito y Transacciones" {
+        usecase "CU09: Gestionar Carrito\nde Compras" as CU09
+        usecase "CU10: Calcular Totales\n(100% en Backend)" as CU10
+        usecase "CU11: Pagar Pedido vía\nWebpay Plus" as CU11
+        usecase "CU12: Consultar Estado\nde Órdenes (UUID)" as CU12
+    }
+
+    ' --- Módulo 4: Gestión del Vendedor ---
+    package "4. Gestión de Ventas" {
+        usecase "CU13: Publicar Producto\n(ADS >250 & Pillow)" as CU13
+        usecase "CU14: Gestionar Mis Publicaciones\n(Panel Exclusivo)" as CU14
+        usecase "CU15: Editar Publicación Propia" as CU15
+        usecase "CU16: Dar de Baja Publicación" as CU16
+        usecase "CU17: Registrar Tienda Oficial\n(Nombre y URL)" as CU17
+    }
+
+    ' --- Módulo 5: Valoraciones y Reviews ---
+    package "5. Evaluaciones y Reputación" {
+        usecase "CU18: Evaluar Producto\n(1-5 Estrellas y Reseña)" as CU18
+        usecase "CU19: Recalcular Promedio\nde Calificación" as CU19
+    }
+
+    ' --- Módulo 6: Administración y Seguridad ---
+    package "6. Administración y Auditoría" {
+        usecase "CU20: Aprobar / Verificar\nVendedores" as CU20
+        usecase "CU21: Acceder a Panel /admin\n(Ruta Ofuscada)" as CU21
+        usecase "CU22: Auditar Trazabilidad\nde Eventos de Seguridad" as CU22
+    }
+}
+
+' ------------------------------------------------------------------------------
+' RELACIONES ACTORES -> CASOS DE USO
+' ------------------------------------------------------------------------------
+
+' Visitante Anónimo
+Guest --> CU01
+Guest --> CU02
+Guest --> CU05
+Guest --> CU06
+Guest --> CU07
+Guest --> CU08
+
+' Comprador
+Buyer --> CU03
+Buyer --> CU04
+Buyer --> CU09
+Buyer --> CU11
+Buyer --> CU12
+Buyer --> CU18
+
+' Vendedor
+Seller --> CU13
+Seller --> CU14
+Seller --> CU15
+Seller --> CU16
+Seller --> CU17
+
+' Administrador
+Admin --> CU20
+Admin --> CU21
+Admin --> CU22
+
+' Sistema Externo: Transbank Webpay Plus
+CU11 --> Transbank : <<procesa transacción>>
+
+' ------------------------------------------------------------------------------
+' RELACIONES INTERNAS <<include>> y <<extend>>
+' ------------------------------------------------------------------------------
+
+' Inclusiones de Negocio y Seguridad
+CU09 ..> CU10 : <<include>>
+CU11 ..> CU10 : <<include>>
+CU13 ..> CU08 : <<extend>>
+CU15 ..> CU14 : <<extend>>
+CU16 ..> CU14 : <<extend>>
+CU18 ..> CU19 : <<include>>
+
+note right of CU10
+  **Regla Anti-Tampering (OWASP A04)**
+  El precio nunca viaja desde el cliente.
+  El total se liquida exclusivamente en
+  PostgreSQL desde la API Django.
+end note
+
+note right of CU13
+  **Regla de Seguridad ADS & Media**
+  - Características ADS > 250 caracteres.
+  - Normalización Pillow 900x600 y <= 1 MB.
+  - Galería de hasta 5 imágenes.
+end note
+
+@enduml

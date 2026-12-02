@@ -1,0 +1,161 @@
+@startuml diagrama_entidad_relacion
+' ==============================================================================
+' DIAGRAMA ENTIDAD - RELACIÓN (DER)
+' Plataforma: Tienda Vecina (E-Commerce DevSecOps)
+' ==============================================================================
+
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+
+' Paleta limpia
+skinparam entity {
+    BackgroundColor #F8FAFC
+    BorderColor #0284C7
+    FontColor #0F172A
+    BorderThickness 1.2
+}
+
+' ------------------------------------------------------------------------------
+' ENTIDADES: MÓDULO IDENTIDAD Y USUARIOS (Desacoplamiento Académico)
+' ------------------------------------------------------------------------------
+entity "UserCredential" as User {
+  * id : UUID <<PK>>
+  --
+  email : VARCHAR(255)
+  password : VARCHAR(255) [PBKDF2-SHA256]
+  role : VARCHAR(20) [ADMIN / SELLER / BUYER]
+  is_active : BOOLEAN
+  created_at : TIMESTAMP
+}
+
+entity "Persona" as Persona {
+  * id : UUID <<PK>>
+  --
+  user_credential_id : UUID <<FK>>
+  rut : VARCHAR(12)
+  nombre_completo : VARCHAR(150)
+  telefono : VARCHAR(20)
+  direccion : VARCHAR(255)
+  comuna : VARCHAR(100)
+  region : VARCHAR(100)
+}
+
+entity "UserProfile" as Profile {
+  * id : UUID <<PK>>
+  --
+  user_credential_id : UUID <<FK>>
+  persona_id : UUID <<FK>>
+  public_alias : VARCHAR(50)
+  reputation_score : DECIMAL(3,2)
+  is_verified_seller : BOOLEAN
+  is_official_store : BOOLEAN
+  official_store_name : VARCHAR(100)
+  official_store_url : VARCHAR(255)
+}
+
+entity "Rol" as Rol {
+  * id : UUID <<PK>>
+  --
+  codigo : VARCHAR(20) [ADMIN / SELLER / BUYER]
+  nombre : VARCHAR(50)
+  descripcion : VARCHAR(200)
+}
+
+entity "UserRol" as UserRol {
+  * id : UUID <<PK>>
+  --
+  user_profile_id : UUID <<FK>>
+  rol_id : UUID <<FK>>
+}
+
+' ------------------------------------------------------------------------------
+' ENTIDADES: MÓDULO CATÁLOGO Y RESEÑAS
+' ------------------------------------------------------------------------------
+entity "Category" as Category {
+  * id : UUID <<PK>>
+  --
+  name : VARCHAR(80)
+  slug : VARCHAR(90)
+  icon_name : VARCHAR(50)
+}
+
+entity "Product" as Product {
+  * id : UUID <<PK>>
+  --
+  seller_profile_id : UUID <<FK>>
+  category_id : UUID <<FK>>
+  title : VARCHAR(150)
+  slug : VARCHAR(160) [Clean URL]
+  price : DECIMAL(12,2)
+  stock : INT
+  caracteristicas_ads : TEXT [>250 chars]
+  image : VARCHAR(255) [Pillow 900x600]
+  images : JSON [Hasta 5 fotos]
+  rating : DECIMAL(2,1) [Null si es nuevo]
+  reviews_count : INT
+}
+
+entity "ProductReview" as Review {
+  * id : UUID <<PK>>
+  --
+  product_id : UUID <<FK>>
+  user_profile_id : UUID <<FK>>
+  rating : INT [1 a 5 Estrellas]
+  comment : TEXT
+  created_at : TIMESTAMP
+}
+
+' ------------------------------------------------------------------------------
+' ENTIDADES: MÓDULO ÓRDENES Y TRANSBANK WEBPAY
+' ------------------------------------------------------------------------------
+entity "Order" as Order {
+  * id : UUID <<PK>>
+  --
+  buyer_profile_id : UUID <<FK>>
+  buy_order : VARCHAR(64)
+  total_amount : DECIMAL(12,2) [Calculado en Servidor]
+  status : VARCHAR(30) [INITIALIZED/AUTHORIZED/FAILED]
+  transbank_token : VARCHAR(120)
+  authorization_code : VARCHAR(50)
+  created_at : TIMESTAMP
+}
+
+entity "OrderItem" as OrderItem {
+  * id : UUID <<PK>>
+  --
+  order_id : UUID <<FK>>
+  product_id : UUID <<FK>>
+  quantity : INT
+  unit_price : DECIMAL(12,2)
+  subtotal : DECIMAL(12,2)
+}
+
+' ------------------------------------------------------------------------------
+' RELACIONES ENTRE TABLAS (Cardinalidad Crow's Foot)
+' ------------------------------------------------------------------------------
+
+' Desacoplamiento de Identidades
+User ||--|| Persona : "1:1 Datos Privados"
+User ||--|| Profile : "1:1 Perfil Público"
+Persona ||--|| Profile : "1:1 Vinculación"
+
+' Roles RBAC
+Profile ||--o{ UserRol : "tiene"
+Rol ||--o{ UserRol : "asignado a"
+
+' Catálogo
+Profile ||--o{ Product : "publica como vendedor"
+Category ||--o{ Product : "clasifica"
+
+' Evaluaciones / Reviews
+Product ||--o{ Review : "recibe"
+Profile ||--o{ Review : "escribe como comprador"
+
+' Transacciones y Carrito
+Profile ||--o{ Order : "genera como comprador"
+Order ||--|{ OrderItem : "contiene (1 o más)"
+Product ||--o{ OrderItem : "se incluye en"
+
+@enduml
