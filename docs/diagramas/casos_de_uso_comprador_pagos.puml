@@ -1,0 +1,75 @@
+@startuml casos_de_uso_comprador_pagos
+' ==============================================================================
+' DIAGRAMA DE CASOS DE USO: CARRITO, PAGOS WEBPAY PLUS Y EVALUACIONES
+' Proyecto: Tienda Vecina (CI3V64)
+' ==============================================================================
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+
+skinparam usecase {
+    BackgroundColor #F8FAFC
+    BorderColor #0284C7
+    ArrowColor #0F172A
+}
+skinparam actor {
+    BackgroundColor #E0F2FE
+    BorderColor #0369A1
+}
+
+left to right direction
+
+actor "Comprador Autenticado\n(Role: BUYER)" as Buyer
+actor "Pasarela Transbank\nWebpay Plus" as Transbank <<Sistema Externo>>
+
+rectangle "Subsistema de Compras y Evaluaciones (Tienda Vecina)" {
+
+    usecase "CU_C01: Agregar / Quitar Ítems del Carrito" as C01
+    usecase "CU_C02: Liquidar Total del Carrito\n(ORM Backend en Servidor)" as C02
+    usecase "CU_C03: Iniciar Pago Seguro" as C03
+    usecase "CU_C04: Crear Transacción Tokenizada\n(init_transaction)" as C04
+    usecase "CU_C05: Confirmar Transacción Bancaria\n(commit_transaction)" as C05
+    usecase "CU_C06: Emitir Comprobante de Compra" as C06
+    usecase "CU_C07: Consultar Historial de Órdenes\n(UUIDv4 / Anti-IDOR)" as C07
+    
+    usecase "CU_C08: Evaluar Producto Comprado" as C08
+    usecase "CU_C09: Recalcular Calificación Promedio\ny Contador de Reviews" as C09
+}
+
+' Relaciones del Comprador
+Buyer --> C01
+Buyer --> C03
+Buyer --> C07
+Buyer --> C08
+
+' Inclusiones del Flujo de Pago
+C01 ..> C02 : <<include>>
+C03 ..> C02 : <<include>>
+C03 ..> C04 : <<include>>
+C05 ..> C06 : <<include>>
+
+' Interacción con la Pasarela Transbank
+C04 --> Transbank : <<solicita token y URL>>
+Transbank --> C05 : <<envía respuesta de autorización>>
+
+' Inclusión de Evaluaciones
+C08 ..> C09 : <<include>>
+
+note right of C02
+  **Defensa Anti-Tampering (OWASP A04)**
+  El frontend jamás envía precios.
+  La API consulta directamente el stock y el
+  valor unitario real en la base de datos PostgreSQL.
+end note
+
+note bottom of C08
+  Los productos recién creados nacen con
+  rating nulo ("Sin valoraciones aún").
+  La calificación se activa dinámicamente con las
+  reseñas reales (1 a 5 estrellas) de compradores.
+end note
+
+@enduml
